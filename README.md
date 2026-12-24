@@ -1,20 +1,28 @@
 # School IT Dashboard
 
-A full-stack IT management dashboard built for school environments.
-Built with **Django REST Framework** (backend) and **React** (frontend).
+I built this for school IT teams that track devices and support tickets in spreadsheets.
+It uses **Django REST Framework** and **React**.
 
-Live demo: [Add your Render URL here after deploying]
+**[Try the live demo](https://mustaphaukizuru.github.io/school-it-dashboard/)** with invented data. No sign-up needed.
+
+![Dashboard with device and ticket status](docs/screenshots/dashboard.png)
+
+| Devices | Tickets |
+|---|---|
+| ![Device inventory with uptime](docs/screenshots/devices.png) | ![Support tickets by priority](docs/screenshots/tickets.png) |
+
+> The API has no login yet. Add authentication before you use it with real school data.
 
 ---
 
 ## Features
 
-- Device inventory — track all school devices with name, IP, location, and status
-- IT ticket system — create and manage support tickets with priority levels
-- Uptime tracker — automatic uptime percentage per device
-- Live dashboard — charts showing device status and ticket breakdown
-- Admin panel — manage everything via Django admin
-- REST API — fully documented endpoints
+- Device inventory, track all school devices with name, IP, location, and status
+- IT ticket system, create and manage support tickets with priority levels
+- Uptime tracker, automatic uptime percentage per device
+- Live dashboard, charts showing device status and ticket breakdown
+- Admin panel, manage everything via Django admin
+- REST API, fully documented endpoints
 
 ---
 
@@ -29,12 +37,25 @@ Live demo: [Add your Render URL here after deploying]
 
 ---
 
+## The live demo
+
+The [live demo](https://mustaphaukizuru.github.io/school-it-dashboard/) is the real interface with a small in-browser stand-in for the API ([`demo.js`](frontend/src/demo.js)). It needs no server, uses invented data and resets on reload. To rebuild it:
+
+```bash
+cd frontend
+REACT_APP_DEMO=true PUBLIC_URL=/school-it-dashboard npm run build
+```
+
+It is served from the `gh-pages` branch.
+
+---
+
 ## Local Setup
 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/school-it-dashboard.git
+git clone https://github.com/mustaphaukizuru/school-it-dashboard.git
 cd school-it-dashboard
 ```
 
@@ -47,7 +68,6 @@ source venv/bin/activate        # Mac/Linux
 venv\Scripts\activate           # Windows
 
 pip install -r requirements.txt
-python manage.py makemigrations dashboard
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver

@@ -2,12 +2,17 @@ import axios from 'axios';
 
 const BASE = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000/api';
 
-export const getStats     = ()       => axios.get(`${BASE}/stats/`);
-export const getDevices   = ()       => axios.get(`${BASE}/devices/`);
-export const addDevice    = (d)      => axios.post(`${BASE}/devices/`, d);
-export const updateDevice = (id, d)  => axios.patch(`${BASE}/devices/${id}/`, d);
-export const deleteDevice = (id)     => axios.delete(`${BASE}/devices/${id}/`);
-export const getTickets   = ()       => axios.get(`${BASE}/tickets/`);
-export const addTicket    = (t)      => axios.post(`${BASE}/tickets/`, t);
-export const updateTicket = (id, t)  => axios.patch(`${BASE}/tickets/${id}/`, t);
-export const deleteTicket = (id)     => axios.delete(`${BASE}/tickets/${id}/`);
+const http = axios.create();
+if (process.env.REACT_APP_DEMO === 'true') {
+  http.defaults.adapter = require('./demo').default;
+}
+
+export const getStats     = ()       => http.get(`${BASE}/stats/`);
+export const getDevices   = ()       => http.get(`${BASE}/devices/`);
+export const addDevice    = (d)      => http.post(`${BASE}/devices/`, d);
+export const updateDevice = (id, d)  => http.patch(`${BASE}/devices/${id}/`, d);
+export const deleteDevice = (id)     => http.delete(`${BASE}/devices/${id}/`);
+export const getTickets   = ()       => http.get(`${BASE}/tickets/`);
+export const addTicket    = (t)      => http.post(`${BASE}/tickets/`, t);
+export const updateTicket = (id, t)  => http.patch(`${BASE}/tickets/${id}/`, t);
+export const deleteTicket = (id)     => http.delete(`${BASE}/tickets/${id}/`);

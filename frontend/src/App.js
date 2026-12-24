@@ -4,6 +4,17 @@ import Dashboard from './pages/Dashboard';
 import Devices from './pages/Devices';
 import Tickets from './pages/Tickets';
 
+const isDemo = process.env.REACT_APP_DEMO === 'true';
+
+function DemoBanner() {
+  return (
+    <p style={{ margin: 0, padding: '9px 16px', background: '#f3e8ff', color: '#3b0764', fontSize: 14, textAlign: 'center' }}>
+      Demo with invented data. Try anything: changes stay in this tab and reset when you reload.{' '}
+      <a style={{ color: '#5b21b6', fontWeight: 600 }} href="https://github.com/mustaphaukizuru/school-it-dashboard">See the code</a>
+    </p>
+  );
+}
+
 function Nav() {
   const location = useLocation();
   const active = (path) => ({
@@ -24,7 +35,8 @@ function Nav() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      {isDemo && <DemoBanner />}
       <Nav />
       <div style={styles.content}>
         <Routes>
