@@ -1,15 +1,18 @@
-# School IT Dashboard
+# Timbre
 
-I built this for school IT teams that track devices and support tickets in spreadsheets.
-It uses **Django REST Framework** and **React**.
+![Timbre logo](frontend/public/icon.svg)
+
+A help desk for the person who keeps a school's technology working. "Timbre" is Spanish for bell. It uses **Django REST Framework** and **React**.
 
 **[Try the live demo](https://mustaphaukizuru.github.io/school-it-dashboard/)** with invented data. No sign-up needed.
 
-![Dashboard with device and ticket status](docs/screenshots/dashboard.png)
+![A drawing of the school with the state of every device](docs/screenshots/home.png)
 
 | Devices | Tickets |
 |---|---|
-| ![Device inventory with uptime](docs/screenshots/devices.png) | ![Support tickets by priority](docs/screenshots/tickets.png) |
+| ![Device inventory with time working](docs/screenshots/devices.png) | ![Tickets to do, doing and done](docs/screenshots/tickets.png) |
+
+*Timbre is a sample brand that I designed for this project. The devices and tickets are invented.*
 
 > The API has no login yet. Add authentication before you use it with real school data.
 
@@ -17,12 +20,10 @@ It uses **Django REST Framework** and **React**.
 
 ## Features
 
-- Device inventory, track all school devices with name, IP, location, and status
-- IT ticket system, create and manage support tickets with priority levels
-- Uptime tracker, automatic uptime percentage per device
-- Live dashboard, charts showing device status and ticket breakdown
-- Admin panel, manage everything via Django admin
-- REST API, fully documented endpoints
+- A drawing of the school that shows the devices in each room
+- Device inventory with room, address, state and time working
+- Tickets on a board: to do, doing and done, with the urgent ones first
+- Open tickets by room, and the least reliable devices
 
 ---
 
@@ -31,7 +32,7 @@ It uses **Django REST Framework** and **React**.
 | Layer     | Technology                              |
 |-----------|-----------------------------------------|
 | Backend   | Python 3.11, Django 4.2, DRF            |
-| Frontend  | React 18, Recharts, React Router, Axios |
+| Frontend  | React 18, React Router, Axios |
 | Database  | SQLite (local) / PostgreSQL (production)|
 | Deployment| Render.com (free tier)                  |
 
