@@ -16,6 +16,12 @@ export const Logo = () => (
   </span>
 );
 
+const PATHS = {
+  today: 'M12 3v3M4 21V11l8-5 8 5v10zM10 21v-5h4v5', devices: 'M3 4.500h18v12H3zM9 20.500h6M12 16.500v4',
+  tickets: 'M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM14 6v12',
+};
+export const Icon = ({ name }) => <svg className="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PATHS[name]} /></svg>;
+
 export function useData() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
